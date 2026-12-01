@@ -9,6 +9,11 @@ BACKUP_ROOT="${BACKUP_ROOT:-/opt/tcg-medusa/production/backups}"
 STATIC_ROOT="${STATIC_ROOT:-/opt/tcg-medusa/production/static}"
 RETENTION_DAYS="${RETENTION_DAYS:-14}"
 RCLONE_REMOTE="${RCLONE_REMOTE:-}"
+# Off-site: a mirror of the static folder (each file stored once) plus 30 days of
+# changed/deleted files. Nightly full archives used to be uploaded and never
+# pruned, which filled the Backblaze account; any left are removed after a week.
+REMOTE_HISTORY_DAYS="${REMOTE_HISTORY_DAYS:-30}"
+REMOTE_ARCHIVE_DAYS="${REMOTE_ARCHIVE_DAYS:-7}"
 TIMESTAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 STATIC_DIR="$BACKUP_ROOT/static"
 MANIFEST_DIR="$BACKUP_ROOT/manifests"
@@ -61,8 +66,15 @@ if [ -n "$RCLONE_REMOTE" ]; then
         exit 1
     }
 
-    rclone copy "$STATIC_ARCHIVE" "$RCLONE_REMOTE/static"
-    rclone copy "$MANIFEST" "$RCLONE_REMOTE/manifests"
+    # --b2-hard-delete: really delete on B2 instead of hiding (hidden versions still bill).
+    rclone sync "$STATIC_ROOT" "$RCLONE_REMOTE/static-mirror" \
+        --backup-dir "$RCLONE_REMOTE/static-history/$TIMESTAMP" \
+        --b2-hard-delete
+    rclone delete "$RCLONE_REMOTE/static-history" --min-age "${REMOTE_HISTORY_DAYS}d" --b2-hard-delete
+    rclone delete "$RCLONE_REMOTE/static" --min-age "${REMOTE_ARCHIVE_DAYS}d" --b2-hard-delete
+    rclone delete "$RCLONE_REMOTE/manifests" --min-age "${REMOTE_ARCHIVE_DAYS}d" --b2-hard-delete
+    rclone rmdirs "$RCLONE_REMOTE/static-history" --leave-root || true
+    echo "Off-site mirror: $RCLONE_REMOTE/static-mirror"
 fi
 
 find "$STATIC_DIR" -type f -name "tcg-medusa-$ENVIRONMENT-static-*.tar.gz" -mtime "+$RETENTION_DAYS" -delete

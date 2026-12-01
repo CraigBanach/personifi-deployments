@@ -20,7 +20,8 @@ The script:
 - Verifies the archive before publishing it.
 - Writes a SHA-256 manifest.
 - Keeps 14 days locally by default.
-- Copies completed archives and manifests to `RCLONE_REMOTE` when configured.
+- When `RCLONE_REMOTE` is configured, mirrors the `static` directory to `static-mirror` (each file stored once). Files that change or are deleted move to `static-history/<timestamp>` and are kept `REMOTE_HISTORY_DAYS` (30). Full archives are no longer uploaded; old ones under `static` and `manifests` are deleted after `REMOTE_ARCHIVE_DAYS` (7). Remote deletes use `--b2-hard-delete` so hidden B2 versions stop billing.
+- To restore from B2: `rclone copy RCLONE_REMOTE/static-mirror <dir>`, plus files from `static-history/<timestamp>` for anything changed or deleted since.
 
 Local backups are written beneath `/opt/tcg-medusa/production/backups`.
 
