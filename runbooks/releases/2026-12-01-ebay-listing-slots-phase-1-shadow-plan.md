@@ -24,3 +24,7 @@ Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:d75b5306de
 Worker drain acknowledged zero active jobs before submission. Every non-release manifest field is preserved; config/catalog execution stay false. Completion requires three consecutive exact-identity readiness checks and a production checkout smoke check (cart, delivery options, Stripe offered, checkout page renders; no payment is created) before the worker resumes.
 
 Submitted 2026-12-01T14:15:50Z; live verification pending.
+
+## Completion without checkout smoke check
+
+At 2026-12-01T14:19:20Z three consecutive uncached checks confirmed the exact backend and storefront identities. The checkout smoke check could not run: no earlier release folder held the storefront public build inputs (publishable key). The release has migrations, so it was not rolled back. API /health, /gb, /gb/store and /app returned 200. The release adds backend tables, jobs and admin routes only; checkout code is unchanged. On the owner's instruction the Cardmarket worker was resumed with this release's drain nonce (draining false, active jobs 0).
