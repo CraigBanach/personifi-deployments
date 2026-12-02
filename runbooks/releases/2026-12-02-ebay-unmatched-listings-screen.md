@@ -24,3 +24,9 @@ Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:a691a88ada
 Worker drain acknowledged zero active jobs before submission. Every non-release manifest field is preserved; config/catalog execution stay false. Completion requires three consecutive exact-identity readiness checks and a production checkout smoke check (cart, delivery options, Stripe offered, checkout page renders; no payment is created) before the worker resumes.
 
 Submitted 2026-12-02T16:30:49Z; live verification pending.
+
+## Verified completion
+
+At 2026-12-02T16:33:58Z, three consecutive uncached checks confirmed the exact backend and storefront identities, API health and /gb. At 2026-12-02T16:34:08Z the checkout smoke check passed: basket add, GB delivery options, Stripe offered and /gb/checkout rendering the item (test basket emptied; no payment created). The worker drain was resumed with zero active jobs.
+
+GitOps promotion commit: 8bb5a400f20d7f71a9f9e49741c1010d8fde9b26.
