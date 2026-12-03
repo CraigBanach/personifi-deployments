@@ -23,3 +23,9 @@ Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:d6ff9eab6a
 Deployed on the Hostinger box through Coolify (tcg-store infra/coolify/deploy-release.sh): rolling updates of web and storefront (the old container serves until the new one is healthy) and a worker redeploy. Worker drain acknowledged zero active jobs before submission. Completion requires three consecutive exact-identity readiness checks and a production checkout smoke check (cart, delivery options, Stripe offered, checkout page renders; no payment is created) before the worker resumes.
 
 Submitted 2026-12-03T20:36:17Z; live verification pending.
+
+## Verified completion
+
+At 2026-12-03T20:37:46Z, three consecutive uncached checks confirmed the exact backend and storefront identities, API health and /gb. At 2026-12-03T20:37:47Z the checkout smoke check passed: basket add, GB delivery options, Stripe offered and /gb/checkout rendering the item (test basket emptied; no payment created). The worker drain was resumed with zero active jobs.
+
+GitOps promotion commit: 9a91c5086c8d040afd1775446ad89573eeee9f49.
