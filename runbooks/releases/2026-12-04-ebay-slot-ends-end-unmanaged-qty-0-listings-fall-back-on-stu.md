@@ -24,3 +24,9 @@ Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:61b2f6e2b8
 Deployed on the Hostinger box through Coolify (tcg-store infra/coolify/deploy-release.sh): Medusa worker stopped, migrations run once from the new image, then rolling updates of web and storefront (the old container serves until the new one is healthy) and a worker redeploy. Worker drain acknowledged zero active jobs before submission. Completion requires three consecutive exact-identity readiness checks and a production checkout smoke check (cart, delivery options, Stripe offered, checkout page renders; no payment is created) before the worker resumes.
 
 Submitted 2026-12-04T10:43:14Z; live verification pending.
+
+## Verified completion
+
+At 2026-12-04T10:45:08Z, three consecutive uncached checks confirmed the exact backend and storefront identities, API health and /gb. At 2026-12-04T10:45:09Z the checkout smoke check passed: basket add, GB delivery options, Stripe offered and /gb/checkout rendering the item (test basket emptied; no payment created). The worker drain was resumed with zero active jobs.
+
+GitOps promotion commit: 46ac4259f55ff1b2b6f68e9e94d2aa8c451e6e75.
