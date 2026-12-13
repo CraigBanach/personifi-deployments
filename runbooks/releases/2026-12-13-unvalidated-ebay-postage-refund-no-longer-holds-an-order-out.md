@@ -35,3 +35,7 @@ Submitted 2026-12-13T18:38:06Z; live verification pending.
 ## Verified completion
 
 At 2026-12-13T18:40:13Z the box's release agent reported deployed: backend ghcr.io/craigbanach/tcg-store-backend@sha256:7b60322db407f83b53e6dd1007b5480364d71a47e64b9a985eb12dac48893562, storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94; basket, GB delivery, Stripe and /gb/checkout passed with Baxcalibur 060/193 Paldea Evolved Holofoil (Cardmarket worker resumed). At 2026-12-13T18:40:54Z three consecutive uncached checks confirmed the exact backend and storefront identities.
+
+## Follow-up validation
+
+At 19:21 UTC on 13 Dec the home VM validated this exact source (6d40d0ff) against the last validated release 018330a4 (start --validate-from): plan proof=true browser=full; install 50s, source 380s, local-stack 638s, backend-scripts 423s, proof-standard-a 413s, proof-standard-b 410s, proof-recovery 443s; zero failed or retried browser tests. Evidence /srv/freesplash-ci/admin (release folder main-6d40d0ff-release-20261213-3).
