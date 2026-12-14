@@ -1,0 +1,26 @@
+# One-off release: To-do sealed items open the matching screen
+
+The three sealed-not-on-a-marketplace To-do items now open that marketplace matching screen instead of List stock.
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source a73e5bd24028413cda1ba0416b9cf71e8854cbe6 (archive SHA-256 dcd8c6abca9ae09e8d61cb7fa84659492aa8883a6dc6d799ea38125c5709c7d5); commits since the live backend:
+
+- a73e5bd2 feat: To-do sealed-not-on-marketplace items open that marketplace's matching screen
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-14T11:17:54Z to 2026-12-14T11:30:01Z (12 min) with check plan proof=true, browser=functional. Phases: install 48s, source 223s, proof-standard-a 389s, backend-scripts 401s, proof-standard-b 408s, proof-recovery 442s, local-stack 456s, proof-inventory 0s. Backend units: 5343 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 614 passed exactly once (246 standard-a, 195 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261214T111714Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:0bf2f3f3a78909b78393b19f73b5bfbc5554ec74bc1597349f9fbf115cbabea8
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:5564b97129019f4bf50f3bf70cba96ca0c22adaa7aa082f90b7351e37215ae2c (95a35ed47099f90a34efd8a0d51751aeb05f8663), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (6d40d0ff0b79361b8fdbbf22a565e284093e4c01). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-14T11:32:12Z; live verification pending.
