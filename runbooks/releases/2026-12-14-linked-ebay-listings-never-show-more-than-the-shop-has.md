@@ -1,0 +1,27 @@
+# One-off release: Linked eBay listings never show more than the shop has
+
+Owner-linked old eBay listings are lowered (never raised) to the shop stock, duplicates to 0, via ReviseInventoryStatus after a live read; Unmatched screen explains linked listings are managed.
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source 5731e02f9aed0d23990f91bb01cebeda406de652 (archive SHA-256 a7ff39ab4b2242eda9ec33af1f883c9ad50f2c5668a2912508efb919477aa920); commits since the live backend:
+
+- 5731e02f feat: Unmatched eBay listings says linked listings are managed
+- ae029398 feat: linked eBay listings never show more than the shop has
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-14T21:11:34Z to 2026-12-14T21:23:48Z (12 min) with check plan proof=true, browser=functional. Phases: install 50s, source 225s, proof-standard-a 393s, proof-standard-b 410s, backend-scripts 413s, proof-recovery 450s, local-stack 457s, proof-inventory 0s. Backend units: 5374 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 614 passed exactly once (246 standard-a, 195 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261214T211053Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:1b01396ac83c587ec4952fe64202d6b571ffc5f26ad2f677aefced7ebc92b932
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:0ab979e69f99f9b7f1ac482b710319ff7b65a812ef5379e15e83858c98b71abf (5a9c58a6aa4e8157bc9021120c64275279c11f45), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (6d40d0ff0b79361b8fdbbf22a565e284093e4c01). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-14T21:25:50Z; live verification pending.
