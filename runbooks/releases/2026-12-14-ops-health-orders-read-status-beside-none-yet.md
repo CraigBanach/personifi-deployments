@@ -1,0 +1,26 @@
+# One-off release: Ops health: orders read status beside none yet
+
+Distinguish no sales from a broken orders read for marketplaces with no new-core order yet (CardNexus, CardTrader).
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source a77456bc6fdb85d4cdaa35b6701dd236665c2c29 (archive SHA-256 fefe4d7e9c383b45b190573658e0511532d9e840312d75b2e7d291b60756b698); commits since the live backend:
+
+- a77456bc feat: ops health says whether a marketplace with no new-core order yet is reading orders
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-14T12:28:28Z to 2026-12-14T12:40:46Z (12 min) with check plan proof=true, browser=functional. Phases: install 48s, source 227s, proof-standard-a 393s, proof-standard-b 412s, backend-scripts 412s, proof-recovery 443s, local-stack 461s, proof-inventory 0s. Backend units: 5348 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 614 passed exactly once (246 standard-a, 195 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261214T122749Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:b778bfa60273c7463241834fb3a8f72e284525575f84c005f01be3b758a89567
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:7bad154b4e5167445dc409973b04cc0bbc52552bfdd445013d349fe54d99e92c (ec24a2bb2d88f32bd256229f1811b1bf19925066), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (6d40d0ff0b79361b8fdbbf22a565e284093e4c01). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-14T12:42:49Z; live verification pending.
