@@ -1,0 +1,26 @@
+# One-off release: Unpacked eBay order takes its stock once its old listing is linked
+
+Late line matching now covers eBay orders: once the owner links an old listing, an open unpacked eBay order line attaches and reserves stock; eBay-only lines raise nothing; lines already put right from the To-do are skipped. To-do offers linking first.
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source 9f2a1c5418f2427769a513fb74c4c303ecec9ee0 (archive SHA-256 7d9ff476eff1c9a24188a4b5bf810bf9efeace46102bcdc708233738a6aacbc1); commits since the live backend:
+
+- 9f2a1c54 feat: an unpacked eBay order takes its stock once its old listing is linked
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-15T16:42:04Z to 2026-12-15T16:54:15Z (12 min) with check plan proof=true, browser=functional. Phases: install 49s, source 223s, proof-standard-a 385s, proof-standard-b 404s, backend-scripts 407s, proof-recovery 440s, local-stack 458s, proof-inventory 0s. Backend units: 5411 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 614 passed exactly once (246 standard-a, 195 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261215T164124Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:dc49c111b1d0056e09e2426a6cd9cd5d45f103b4614d8018e006192ca0b0f8bc
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:6a5b46e7c9d3d15e58c266719a662691ad130e3ddafb7fa2cc7f1b9e480959dd (fb306315aebabd858e1dc48d603350c7852a88c1), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (6d40d0ff0b79361b8fdbbf22a565e284093e4c01). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-15T16:56:30Z; live verification pending.
