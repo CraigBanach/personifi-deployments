@@ -25,3 +25,7 @@ Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:ef8737deb9
 Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
 
 Submitted 2026-12-14T22:16:33Z; live verification pending.
+
+## Verified completion
+
+At 2026-12-14T22:18:33Z the box's release agent reported deployed: backend ghcr.io/craigbanach/tcg-store-backend@sha256:2c8ebfc440ad23acaa94aed7c23f2fbc1a2b27f08a988262422820b11cc3dd63, storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94; basket, GB delivery, Stripe and /gb/checkout passed with Baxcalibur 060/193 Paldea Evolved Holofoil (Cardmarket worker resumed). At 2026-12-15T10:25:59Z three consecutive uncached checks confirmed the exact backend and storefront identities.
