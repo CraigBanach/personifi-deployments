@@ -1,0 +1,26 @@
+# One-off release: Quiet Cardmarket To-do says whether the worker is reading
+
+Tells a quiet Cardmarket shop apart from a stopped order reader.
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source 74d88d06c8ed75e4091e073b007191ff093c7678 (archive SHA-256 920f09a140e16c9a371a089284e6f9803949a7798dcfc0ed7a64ad1144082cf3); commits since the live backend:
+
+- 74d88d06 feat(todo): quiet Cardmarket item says whether the worker is reading orders
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-16T16:30:34Z to 2026-12-16T16:43:02Z (12 min) with check plan proof=true, browser=functional. Phases: install 53s, source 234s, proof-standard-a 390s, proof-standard-b 410s, backend-scripts 411s, proof-recovery 445s, local-stack 461s, proof-inventory 0s. Backend units: 5478 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 614 passed exactly once (246 standard-a, 195 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261216T162954Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:8c4963043d2ee45b7d093ad03fca0878e06eee85857f442322a60eda87194fa8
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:f8f1f2ed517716c8624277ff88e1409dadc1621ffedf94292182663554d9f118 (fa5246a8bad6019b6d4feee6885139efab9d0386), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (6d40d0ff0b79361b8fdbbf22a565e284093e4c01). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-16T16:45:06Z; live verification pending.
