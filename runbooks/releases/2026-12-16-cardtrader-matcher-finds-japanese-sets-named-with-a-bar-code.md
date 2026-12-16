@@ -1,0 +1,26 @@
+# One-off release: CardTrader matcher finds Japanese sets named with a bar code
+
+CardTrader names Japanese sets like Black Bolt | sv11B; the matcher picked the English Black Bolt instead and skipped about 20 in-stock Japanese cards as name mismatch.
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source 28df4fdd56035d4f4c568097650e6d6180179525 (archive SHA-256 7f901407650bcd0811906cd9c65c6cf8fd6a2377858978067dcccc47975e2fd9); commits since the live backend:
+
+- 28df4fdd fix: CardTrader matcher keeps Japanese sets CardTrader names with a bar code
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-16T02:40:52Z to 2026-12-16T02:53:09Z (12 min) with check plan proof=true, browser=functional. Phases: install 52s, source 227s, proof-standard-a 393s, proof-standard-b 410s, backend-scripts 418s, proof-recovery 444s, local-stack 458s, proof-inventory 0s. Backend units: 5435 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 614 passed exactly once (246 standard-a, 195 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261216T024012Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:c3105b7bd5a5777774e47c99b55e3f4a7f4058b609dc77569375dc9ffa577cb7
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:7cfa1f61f27406e88901224534be917de56df2e505ba57d2231c1564bd872e4a (ff0e54cc6eb3c19d41a54301a282867a3fcd01cd), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (6d40d0ff0b79361b8fdbbf22a565e284093e4c01). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-16T02:55:13Z; live verification pending.
