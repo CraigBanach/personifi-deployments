@@ -1,0 +1,27 @@
+# One-off release: Mage Cards channel
+
+Adds the Mage Cards sales channel: off, and listing no cards, until the owner sets it up.
+
+Owner approval: "Continue, do as much as you can (owner, 16 Dec, about the Mage channel); Never wait for my go (owner, 13 Dec)". Exact main source 64d7f69bfd5c1345237275665719566aef06cf97 (archive SHA-256 ce45ebbc6a77a3355e9c7f0c0fb89f8dc3bc7674351f6b5bb8078f4724ea2704); commits since the live backend:
+
+- 64d7f69b test(mage): cover the engine run and admin page queries; document the channel
+- 70cea296 feat(mage): sell Magic singles on Mage Cards through a home worker
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-16T14:55:40Z to 2026-12-16T15:09:16Z (14 min) with check plan proof=true, browser=functional. Phases: install 48s, source 289s, proof-standard-a 414s, backend-scripts 428s, proof-standard-b 431s, proof-recovery 466s, local-stack 479s, proof-inventory 0s. Backend units: 5478 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 614 passed exactly once (246 standard-a, 195 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261216T145457Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:553e9f5e76bf3f6ef92b3c87c361931809b45103736044cd87ee33a74d2f092c
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:e20faee43f4177832329e2affab739614cc8a8dd4bef82e97e80c057e7ea7daa (641f4f9020341996a5a7c99de103c412d5a56afe), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:bae758ef86135e3c1ee58fa9b2692298047a724663c05e6d772492d0ffe46b94 (6d40d0ff0b79361b8fdbbf22a565e284093e4c01). This release includes migrations (apps/backend/src/modules/channel-sync/migrations/Migration20261216180000MageChannel.ts): automatic rollback is disabled.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify with migrations, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-16T15:11:31Z; live verification pending.
