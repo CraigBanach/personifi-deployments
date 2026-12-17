@@ -1,0 +1,26 @@
+# One-off release: Pack: say when a Click & Drop order has no postage chosen
+
+CardTrader drafts have no service; first new-core Zero batch Sun 20 Dec
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source 1e072849107f3d753e0871b6e859dc10bbcd7369 (archive SHA-256 d9fb633d7b1da3314fb3d0605627a504617496a8cccb4123fad1acd28d5a8ea8); commits since the live backend:
+
+- 1e072849 Pack: say when a Click & Drop order has no postage chosen
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-17T10:58:34Z to 2026-12-17T11:14:57Z (16 min) with check plan proof=true, browser=functional. Phases: install 57s, source 362s, proof-standard-a 464s, backend-scripts 483s, proof-standard-b 510s, proof-recovery 531s, local-stack 561s, proof-inventory 1s. Backend units: 5734 passed, 0 failed. Browser results: stateful 38, readonly 46, zero unexpected and zero flaky. Multichannel proof: 606 passed exactly once (239 standard-a, 194 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261217T105752Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:a4dfc626ea323c6f374ea1822fcf510f5ea73ef23f72f2e4e4c86418a57cd0e5
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:28492e1b1b1e6847f97d308339281aa141b7c3cd6e2102f63be6b49bbd8b6bea (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:3262bed5f2c23e01180e18beef3ddd0461711dd8ced856779459e8f9d3c2e2c4 (f02cb6341599f791d79b0e99b30591ad68a93345), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:28492e1b1b1e6847f97d308339281aa141b7c3cd6e2102f63be6b49bbd8b6bea (e50670afc710a4ceba15312a613452b9bff16984). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-17T11:16:53Z; live verification pending.
