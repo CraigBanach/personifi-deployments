@@ -1,0 +1,26 @@
+# One-off release: Price changes dated, below-cost flagged
+
+Owner couldn't see age or below-cost suggestions
+
+Owner approval: "I've given perms & don't ask for perms again; just keep building & iterating without stopping & asking me (owner, 9 Dec)". Exact main source 190444cbcd1bfb34fbc7adb97065486c4299c375 (archive SHA-256 ef8e04d30cea2160e143bc655767d1ac463c6e98c9c4caea849f03d80ba35d65); commits since the live backend:
+
+- 190444cb To-do: price changes say how long they have waited and flag any below cost
+
+## Exact-source validation
+
+Home VM validation passed from 2026-12-19T22:52:06Z to 2026-12-19T23:05:03Z (13 min) with check plan proof=true, browser=functional. Phases: install 53s, source 245s, proof-standard-a 392s, backend-scripts 408s, proof-standard-b 420s, proof-recovery 458s, local-stack 478s, proof-inventory 0s. Backend units: 5798 passed, 0 failed. Browser results: stateful 39, readonly 46, zero unexpected and zero flaky. Multichannel proof: 606 passed exactly once (239 standard-a, 194 standard-b, 173 recovery); 2 TODOs.
+
+Not run, by the change plan: cosmetic visual checks and quick-add repeats (no storefront change). Evidence: /srv/freesplash-ci/admin/benchmark-20261219T225125Z.
+
+## Images
+
+Backend: ghcr.io/craigbanach/tcg-store-backend@sha256:33d2715bb237b37330a8e5780d1a02ddc9619682140b637aeb0398cd7008c1df
+Storefront: ghcr.io/craigbanach/tcg-store-storefront@sha256:347346c7a0f76ec32fc5d8b742030029df4c61f799279b117fe0fa24b83eadef (unchanged)
+
+Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:84e5310ac2b133cfa07b118a8e4673aa9962c570ba385cc2996a884c58631d7b (f2e6cbcbc329549c1bb1a5b781d1e8083f6d8b81), storefront ghcr.io/craigbanach/tcg-store-storefront@sha256:347346c7a0f76ec32fc5d8b742030029df4c61f799279b117fe0fa24b83eadef (b15d05de35204bac624a874bac548d40787d2840). No migrations.
+
+## Managed rollout
+
+Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
+
+Submitted 2026-12-19T23:07:01Z; live verification pending.
