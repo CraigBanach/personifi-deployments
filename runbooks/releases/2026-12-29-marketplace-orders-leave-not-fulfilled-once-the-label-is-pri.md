@@ -25,3 +25,7 @@ Rollback target: backend ghcr.io/craigbanach/tcg-store-backend@sha256:1a3153bb18
 Published as environments/freesplash-production.env, exactly as GHA Promote Production does. The box's release agent drains the Cardmarket worker, deploys through Coolify, requires three exact-digest health checks and the checkout smoke check (rolling back on failure when there are no migrations), resumes the worker and records /var/lib/freesplash-release/last.json.
 
 Submitted 2026-12-29T22:53:25Z; live verification pending.
+
+## Release agent outcome
+
+At 2026-12-29T22:55:42Z the box's release agent reported failed: stopped before deploying (Cardmarket worker drained).
